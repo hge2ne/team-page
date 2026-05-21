@@ -30,3 +30,6 @@ dist-ssr
 .antigravitycli/
 .claude/
 .agents/
+
+# Iterative design-system capture screenshots (dev-only, not reference material)
+portfolio-screenshots/ds-capture/

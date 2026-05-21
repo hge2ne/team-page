@@ -35,7 +35,7 @@ export function Contact() {
           <div className="flex flex-col">
             <Reveal className="flex items-center gap-3">
               <span className="font-mono text-xs tracking-widest text-muted-foreground">
-                05
+                20
               </span>
               <span className="h-px w-8 bg-border" />
               <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">

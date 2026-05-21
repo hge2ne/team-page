@@ -9,7 +9,7 @@ export function Skills() {
     <section id="skills" className="border-b border-border">
       <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
         <SectionHeading
-          index="03"
+          index="12"
           kicker="Skills"
           title="우리가 매일 쓰는 도구들"
           description="유행을 좇기보다, 운영해 본 기술로 검증된 결과를 만듭니다."

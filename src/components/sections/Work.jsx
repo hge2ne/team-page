@@ -10,7 +10,7 @@ export function Work() {
     <section id="work" className="border-b border-border bg-muted/20">
       <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
         <SectionHeading
-          index="04"
+          index="13"
           kicker="Work"
           title="함께 만든 결과들"
           description="아이디어 검증부터 대규모 운영까지, 단계마다 다른 문제를 풀어왔습니다."
