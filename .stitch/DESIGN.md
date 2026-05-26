@@ -1,5 +1,5 @@
 ---
-name: ORBIT
+name: MAEKr
 colors:
   # — Surfaces (neutral, near-monochrome) —
   surface: '#ffffff'                       # --background (light) — page canvas
@@ -122,12 +122,12 @@ spacing:
   gutter: 20px              # grid gap-5
 ---
 
-# Design System: ORBIT
+# Design System: MAEKr
 **Project type:** Single-page team / studio portfolio (React 19 · Vite · Tailwind v4 · shadcn/ui `radix-nova`)
 
 ## 1. Visual Theme & Atmosphere
 
-ORBIT is the portfolio of a six-person product-engineering team, and its visual
+MAEKr is the portfolio of a six-person product-engineering team, and its visual
 language reads exactly like the pitch: *quiet confidence, measured by results.*
 The canvas is almost entirely monochrome — pure white surfaces over near-black
 text in light mode, a deep `#0a0a0a` void in dark mode — so that a **single
@@ -223,7 +223,7 @@ borders drawn.
 ### Navigation
 Fixed top bar, `h-16`, transparent on load; on scroll past 8px it gains a
 `bg-background/80` blur and a bottom hairline (`backdrop-blur-md`). Wordmark = a
-small dark rounded chip (a violet dot on hover) + "ORBIT". Desktop nav links are
+small dark rounded chip (a violet dot on hover) + "MAEKr". Desktop nav links are
 muted-grey, hovering to foreground; a filled "함께하기 (Work with us)" button anchors
 the right. Mobile collapses to a hamburger that opens an animated `max-height`
 sheet with blurred background and body-scroll lock.

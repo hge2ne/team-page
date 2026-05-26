@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { nav, team } from "@/data/content";
+
+// Turn an in-page anchor (#contact) into a router target ("/#contact") so it
+// works on every route. Non-hash hrefs are returned as-is.
+function toRouterTarget(href) {
+  if (typeof href !== "string") return "/";
+  return href.startsWith("#") ? `/${href}` : href;
+}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -33,34 +41,34 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a
-          href="#top"
+        <Link
+          to="/"
           className="group flex items-center gap-2 font-heading text-lg font-semibold tracking-tight"
         >
           <span className="grid size-7 place-items-center rounded-md bg-foreground text-background transition-colors group-hover:bg-brand">
             <span className="size-2 rounded-full bg-background" />
           </span>
           {team.wordmark}
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
           {nav.map((item) => (
-            <a
+            <Link
               key={item.href}
-              href={item.href}
+              to={toRouterTarget(item.href)}
               className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden md:inline-flex">
-            <a href="#contact">
+            <Link to="/#contact">
               함께하기
               <ArrowUpRight data-icon="inline-end" />
-            </a>
+            </Link>
           </Button>
           <Button
             variant="ghost"
@@ -84,20 +92,20 @@ export function Navbar() {
       >
         <nav className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 pb-5 pt-1 sm:px-8">
           {nav.map((item) => (
-            <a
+            <Link
               key={item.href}
-              href={item.href}
+              to={toRouterTarget(item.href)}
               onClick={() => setOpen(false)}
               className="rounded-md px-3 py-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           <Button asChild className="mt-2">
-            <a href="#contact" onClick={() => setOpen(false)}>
+            <Link to="/#contact" onClick={() => setOpen(false)}>
               함께하기
               <ArrowUpRight data-icon="inline-end" />
-            </a>
+            </Link>
           </Button>
         </nav>
       </div>

@@ -1,16 +1,27 @@
-// All copy for the ORBIT team page. Placeholder content — swap freely.
+// All copy for the MAEKr team page. Placeholder content — swap freely.
+
+import damdamHero from "@/assets/work/damdam-wood/hero.png";
+import damdamFig02 from "@/assets/work/damdam-wood/fig-02.png";
+import damdamFig03 from "@/assets/work/damdam-wood/fig-03.png";
+import damdamFig04 from "@/assets/work/damdam-wood/fig-04.png";
+import damdamFig05 from "@/assets/work/damdam-wood/fig-05.png";
+import vtopiaHero from "@/assets/work/vtopia/hero.png";
+import vtopiaFig02 from "@/assets/work/vtopia/fig-02.png";
+import vtopiaFig03 from "@/assets/work/vtopia/fig-03.png";
+import vtopiaFig04 from "@/assets/work/vtopia/fig-04.png";
+import vtopiaFig05 from "@/assets/work/vtopia/fig-05.png";
 
 export const team = {
-  name: "ORBIT",
-  wordmark: "ORBIT",
+  name: "MAEKr",
+  wordmark: "MAEKr",
   tagline: "제품을 만드는 엔지니어 팀",
   // Hero headline is split so one fragment can carry the accent color.
   heroLead: "쓰이는 소프트웨어를",
   heroAccent: "끝까지",
   heroTail: "만듭니다.",
   heroSub:
-    "ORBIT은 서울을 기반으로 웹·모바일·인프라를 함께 다루는 6인 제품 엔지니어링 팀입니다. 빠르게 만들고, 끝까지 책임지고, 측정 가능한 결과로 증명합니다.",
-  email: "hello@orbit.team",
+    "MAEKr은 서울을 기반으로 웹·모바일·인프라를 함께 다루는 6인 제품 엔지니어링 팀입니다. 빠르게 만들고, 끝까지 책임지고, 측정 가능한 결과로 증명합니다.",
+  email: "hello@maekr.team",
   location: "Seoul, KR",
   availability: "2025 Q3 새 프로젝트 협업 가능",
 };
@@ -87,52 +98,150 @@ export const skillGroups = [
 
 export const projects = [
   {
-    name: "Atlas",
-    category: "Fintech",
-    year: "2024",
-    desc: "실시간 포트폴리오 분석 대시보드. 수천 개의 자산 시세를 끊김 없이 시각화합니다.",
-    tags: ["React", "D3.js", "WebSocket"],
-    metric: "p95 응답 120ms",
-  },
-  {
-    name: "Loop Commerce",
+    slug: "damdam-wood",
+    name: "담담우드",
     category: "Commerce",
-    year: "2023",
-    desc: "월 100만 트래픽을 견디는 헤드리스 커머스 플랫폼으로 리플랫폼했습니다.",
-    tags: ["Next.js", "GraphQL", "AWS"],
-    metric: "전환율 +24%",
+    year: "2026",
+    desc: "Next.js·NestJS·공유 타입 모노레포로 상품·결제·재고·CMS까지 커머스 전 도메인을 혼자 설계·운영하는 풀스택 프로젝트입니다.",
+    tags: ["Next.js 15", "NestJS 10", "TypeORM", "pnpm"],
+    metric: "도메인 9+ 통합",
+    summary:
+      "Next.js 웹과 NestJS API, 공유 타입 패키지를 단일 모노레포로 묶어 상품·장바구니·주문·NaverPay 결제·재고·커뮤니티·CMS·어드민까지 커머스 전 도메인을 혼자 설계하고 운영 중인 풀스택 프로젝트입니다.",
+    role: "1인 풀스택 — 기획·설계·구현·배포·운영",
+    timeline: "운영 중",
+    teamSize: "솔로",
+    liveUrl: "https://damdamwood.co.kr/",
+    heroImage: damdamHero,
+    heroCaption: "FIG.01 — 담담공방 브랜드 홈, 메인 비주얼",
+    challenge:
+      "혼자서 상품·결제·재고·커뮤니티·CMS까지 커머스 전 도메인을 일관되게 설계·운영해야 했습니다. 도메인이 흩어지면 작은 변경에도 사이드 이펙트가 누적되고, 셀프 호스팅 환경에서는 배포·장애 대응까지 한 사람이 책임져야 했습니다.",
+    approach:
+      "pnpm workspace 단일 모노레포에 web·api·shared 타입을 묶어 도메인 경계를 코드로 강제했습니다. 핵심 도메인은 가격 스냅샷·상태 이력·재고 조정 이력 같은 감사 단서를 함께 남기도록 설계했고, Cloudflare Tunnel·PM2·GitHub Actions로 main 푸시부터 헬스체크까지 무중단 자동화 파이프라인을 깔았습니다.",
+    result:
+      "한 코드베이스에서 상품·장바구니·주문·결제·재고·커뮤니티·CMS·어드민이 모두 굴러가며, main 푸시 한 번으로 서버 동기화·PM2 재시작·헬스체크까지 자동 완결됩니다. 코드 품질·API/쿼리 감사 문서로 위험과 개선 우선순위를 명문화해 1인 운영의 한계를 단계적으로 보완하고 있습니다.",
+    metrics: [
+      { value: "1인", label: "풀스택 운영" },
+      { value: "9+", label: "통합 커머스 도메인" },
+      { value: "3", label: "모노레포 패키지" },
+      { value: "자동", label: "배포·헬스체크" },
+    ],
+    process: [
+      {
+        week: "Phase 01",
+        title: "모노레포 설계",
+        desc: "pnpm workspace로 apps/web(Next.js 15 App Router) · apps/api(NestJS 10 · TypeORM · SQLite) · packages/shared 타입을 한 리포에서 일관되게 굴리도록 경계를 정했습니다.",
+      },
+      {
+        week: "Phase 02",
+        title: "커머스 도메인 구현",
+        desc: "상품·옵션, 장바구니(가격 스냅샷), 주문 관리·상태 이력, NaverPay 결제 provider, 재고 조정 이력, 세션 인증, 업로드 티켓 2단계 스토리지를 한 코드베이스에서 완결했습니다.",
+      },
+      {
+        week: "Phase 03",
+        title: "커뮤니티·CMS 통합",
+        desc: "고객 피드(좋아요·댓글)와 공지·FAQ를 같은 어드민 화면에서 모더레이션하도록 단일 CMS 도메인으로 묶었습니다.",
+      },
+      {
+        week: "Phase 04",
+        title: "셀프 호스팅 운영 파이프라인",
+        desc: "Cloudflare Tunnel로 외부 도메인을 로컬 포트에 연결하고, GitHub Actions로 main 푸시 → 서버 동기화 → PM2 재시작 → 헬스체크까지 자동화했습니다.",
+      },
+      {
+        week: "Phase 05",
+        title: "감사 기반 품질 루틴",
+        desc: "코드 품질·API/쿼리 감사 문서로 위험 항목과 개선 우선순위를 명문화하고, 이를 따라 단계적으로 보완합니다.",
+      },
+    ],
+    stack: [
+      { label: "Frontend", items: ["Next.js 15", "App Router", "TypeScript"] },
+      { label: "Backend", items: ["NestJS 10", "TypeORM", "SQLite"] },
+      { label: "Workspace", items: ["pnpm workspace", "shared types"] },
+      { label: "Payments", items: ["NaverPay provider"] },
+      { label: "Infra / Ops", items: ["Cloudflare Tunnel", "PM2", "GitHub Actions"] },
+    ],
+    decisions: [
+      "단일 모노레포 + 공유 타입으로 도메인 경계를 코드로 강제",
+      "장바구니에 가격 스냅샷, 재고에 조정 이력을 남겨 감사 단서 확보",
+      "업로드는 티켓 → 스토리지 2단계로 분리해 권한 누수 차단",
+      "main 푸시 → 서버 동기화 → PM2 재시작 → 헬스체크까지 무중단 자동 파이프라인",
+      "코드 품질·API/쿼리 감사 문서로 1인 운영의 사각지대를 명문화",
+    ],
+    gallery: [
+      { src: damdamFig02, caption: "FIG.02 — 원목 가구 상품 카탈로그" },
+      { src: damdamFig03, caption: "FIG.03 — 상품 상세 — 옵션·재고·수량" },
+      { src: damdamFig04, caption: "FIG.04 — 운영 대시보드 — 주문·재고·매출" },
+      { src: damdamFig05, caption: "FIG.05 — 커뮤니티 피드 — 좋아요·댓글" },
+    ],
   },
   {
-    name: "Pulse",
-    category: "Collaboration",
-    year: "2024",
-    desc: "동시 편집 화이트보드. CRDT 기반으로 충돌 없는 실시간 협업을 구현했습니다.",
-    tags: ["Go", "WebSocket", "CRDT"],
-    metric: "동접 5k+",
-  },
-  {
-    name: "Care+",
-    category: "Healthcare",
-    year: "2023",
-    desc: "병원 예약과 사전 문진을 한 번에. 60대 사용자도 막힘없는 모바일 경험.",
-    tags: ["React Native", "NestJS"],
-    metric: "앱스토어 4.8★",
-  },
-  {
-    name: "Nova DS",
-    category: "Design System",
-    year: "2022",
-    desc: "사내 40여 개 컴포넌트를 담은 디자인 시스템. 신규 화면 개발 속도를 끌어올렸습니다.",
-    tags: ["Storybook", "Tailwind"],
-    metric: "개발 속도 2.3×",
-  },
-  {
-    name: "Insight",
-    category: "Data / ML",
-    year: "2025",
-    desc: "사용자 행동을 예측하는 분석 플랫폼. 이탈 가능성이 높은 고객을 미리 찾아냅니다.",
-    tags: ["Python", "FastAPI", "BigQuery"],
-    metric: "이탈 예측 정확도 91%",
+    slug: "vtopia",
+    name: "Vtopia",
+    category: "B2B SaaS",
+    year: "2026",
+    desc: "B2B 고정 IP·VPN 신청부터 IP 할당·청구·정산까지 한 흐름으로 묶은 운영 플랫폼.",
+    tags: ["NestJS", "Next.js", "SQLite", "OAuth"],
+    metric: "기능 90+ · 테이블 15",
+    summary:
+      "B2B 고정 IP·VPN 서비스를 신청·승인·할당·청구·입금확인까지 한 흐름으로 묶은 운영 플랫폼. NestJS·Next.js·SQLite 풀스택으로 약 90개 기능과 15개 테이블을 직접 설계·구현했고, 9개 product blocker와 3계층 회귀 게이트까지 정의·운영합니다.",
+    role: "1인 풀스택 — 기획·설계·구현·운영",
+    timeline: "운영 중",
+    teamSize: "솔로",
+    liveUrl: "https://vtopia.cloud-ip.cc/",
+    heroImage: vtopiaHero,
+    heroCaption: "FIG.01 — Vtopia 고정 IP 서비스 랜딩",
+    challenge:
+      "고정 IP·VPN B2B 서비스는 신청·승인·할당·청구·입금확인이 부서별 시스템에 흩어지기 쉽고, 계약·자원·정산 어느 한쪽이 어긋나면 운영이 곧장 멈춥니다. 거기에 IDOR·fail-open·평문 PII 같은 product blocker를 안고서는 계약 가능한 수준에 닿지 못합니다.",
+    approach:
+      "회원·인증(로컬 + Google·Naver OAuth)부터 고정 IP 정식/테스트 신청, IP 풀·IP 자원 관리, VPN 상담·계약·회선, 청구·정산, 게시판(공지/FAQ/Q&A/자료실), 관리자 어드민까지 약 90개 기능을 단일 도메인 모델 위에서 묶었습니다. 9개 product blocker를 직접 정의·해소하고 API security smoke · Playwright E2E · k6 부하 3계층 회귀 게이트와 개인정보보호법 기반 30일 쿨다운·자동 PII 파기 배치를 함께 붙였습니다.",
+    result:
+      "신청부터 정산까지가 한 흐름으로 묶여 운영 인터럽트가 줄었고, 3계층 회귀 게이트가 PR마다 보안·기능·부하를 막아 줍니다. 30일 쿨다운과 자동 PII 파기 덕에 개인정보 보유 면적이 시간이 지나도 늘지 않아 계약 가능한 수준의 운영 신뢰도를 확보했습니다.",
+    metrics: [
+      { value: "90+", label: "구현 기능" },
+      { value: "15", label: "도메인 테이블" },
+      { value: "9", label: "Product blocker 해소" },
+      { value: "3", label: "계층 회귀 게이트" },
+    ],
+    process: [
+      {
+        week: "Phase 01",
+        title: "도메인·인증 설계",
+        desc: "회원·인증을 로컬 + Google·Naver OAuth로 묶고, 고정 IP·VPN·청구·게시판까지 15개 테이블로 도메인을 정리했습니다.",
+      },
+      {
+        week: "Phase 02",
+        title: "신청·할당·정산 흐름 구현",
+        desc: "고정 IP 정식/테스트 신청, IP 풀·자원 관리, VPN 상담·계약·회선, 청구·정산, 입금확인까지 90여 개 기능을 한 흐름으로 이었습니다.",
+      },
+      {
+        week: "Phase 03",
+        title: "Product blocker 정의·해소",
+        desc: "IDOR·fail-open·평문 PII 등 9개 product blocker를 스스로 정의하고, 권한 검사·기본 거부·암호화·감사 로그로 닫았습니다.",
+      },
+      {
+        week: "Phase 04",
+        title: "회귀 게이트·법적 의무 자동화",
+        desc: "API security smoke · Playwright E2E · k6 부하 3계층 회귀 게이트와 개인정보보호법 기반 30일 쿨다운·자동 PII 파기 배치를 운영에 붙였습니다.",
+      },
+    ],
+    stack: [
+      { label: "Frontend", items: ["Next.js", "TypeScript"] },
+      { label: "Backend", items: ["NestJS", "SQLite"] },
+      { label: "Auth", items: ["Local", "Google OAuth", "Naver OAuth"] },
+      { label: "Quality Gate", items: ["API security smoke", "Playwright E2E", "k6 load"] },
+      { label: "Compliance", items: ["30일 쿨다운", "자동 PII 파기 배치"] },
+    ],
+    decisions: [
+      "신청 → 승인 → 할당 → 청구 → 입금확인을 단일 도메인 모델로 통합",
+      "9개 product blocker(IDOR·fail-open·평문 PII 등)를 직접 정의·해소",
+      "API security smoke · Playwright E2E · k6 부하 3계층 회귀 게이트로 PR마다 차단",
+      "개인정보보호법 기반 30일 쿨다운 + 자동 PII 파기 배치로 PII 보유 면적 축소",
+    ],
+    gallery: [
+      { src: vtopiaFig02, caption: "FIG.02 — 고정 IP 신청 폼 (STEP 1/2)" },
+      { src: vtopiaFig03, caption: "FIG.03 — 회원 관리 어드민 콘솔" },
+      { src: vtopiaFig04, caption: "FIG.04 — 보유 IP 풀·자원 관리 (2,231개)" },
+      { src: vtopiaFig05, caption: "FIG.05 — VPN 전용선 서비스 안내" },
+    ],
   },
 ];
 
@@ -204,7 +313,7 @@ export const principles = [
 
 // Milestones from founding to now (Timeline / Journey section).
 export const timeline = [
-  { year: "2019", title: "ORBIT 결성", desc: "네 명의 엔지니어가 모여 첫 제품을 출시했습니다." },
+  { year: "2019", title: "MAEKr 결성", desc: "네 명의 엔지니어가 모여 첫 제품을 출시했습니다." },
   { year: "2020", title: "첫 B2B 파트너십", desc: "기업 고객과 장기 협업을 시작하고 팀을 6인으로 확장했습니다." },
   { year: "2021", title: "Nova 디자인 시스템", desc: "사내 40여 컴포넌트를 담은 디자인 시스템으로 개발 속도를 끌어올렸습니다." },
   { year: "2022", title: "누적 20개 출시 돌파", desc: "핀테크부터 헬스케어까지, 다양한 도메인의 제품을 운영했습니다." },
@@ -259,13 +368,13 @@ export const clients = [
   "Onda",
 ];
 
-// Why ORBIT — comparison matrix (Why section).
+// Why MAEKr — comparison matrix (Why section).
 export const compareCriteria = [
-  { label: "책임 범위", orbit: "기획 → 운영 전체", agency: "개발 위주", freelancer: "할당 업무" },
-  { label: "출시 속도", orbit: "1~2주 스프린트", agency: "월 단위", freelancer: "가변적" },
-  { label: "운영·장애 대응", orbit: "온콜 · SLA", agency: "별도 계약", freelancer: "없음" },
-  { label: "기술 폭", orbit: "웹·모바일·인프라", agency: "분업 구조", freelancer: "단일 영역" },
-  { label: "측정·지표", orbit: "대시보드 추적", agency: "보고서", freelancer: "제한적" },
+  { label: "책임 범위", maekr: "기획 → 운영 전체", agency: "개발 위주", freelancer: "할당 업무" },
+  { label: "출시 속도", maekr: "1~2주 스프린트", agency: "월 단위", freelancer: "가변적" },
+  { label: "운영·장애 대응", maekr: "온콜 · SLA", agency: "별도 계약", freelancer: "없음" },
+  { label: "기술 폭", maekr: "웹·모바일·인프라", agency: "분업 구조", freelancer: "단일 영역" },
+  { label: "측정·지표", maekr: "대시보드 추적", agency: "보고서", freelancer: "제한적" },
 ];
 
 // Domain expertise cards (Capabilities section). icon = lucide-react name.
@@ -315,20 +424,20 @@ export const roadmap = [
 // In-depth project case study (Case Study section).
 export const caseStudy = {
   category: "Commerce",
-  year: "2023",
-  name: "Loop Commerce",
-  tags: ["Next.js", "GraphQL", "AWS"],
+  year: "2026",
+  name: "담담우드",
+  tags: ["Next.js 15", "NestJS 10", "TypeORM", "pnpm"],
   challenge:
-    "모놀리식 커머스가 트래픽 급증에 무너지기 직전이었습니다. 페이지는 느렸고, 한 번의 배포가 두려운 상태였습니다.",
+    "혼자서 상품·결제·재고·커뮤니티·CMS까지 커머스 전 도메인을 일관되게 설계·운영해야 했습니다. 셀프 호스팅 환경에서는 배포·장애 대응까지 한 사람이 책임져야 했습니다.",
   approach:
-    "헤드리스로 점진적 리플랫폼. Next.js 프론트와 GraphQL 게이트웨이로 한 조각씩 갈아끼우며 무중단으로 전환했습니다.",
+    "pnpm workspace 단일 모노레포에 web·api·shared 타입을 묶어 도메인 경계를 코드로 강제하고, Cloudflare Tunnel·PM2·GitHub Actions로 main 푸시부터 헬스체크까지 무중단 자동화 파이프라인을 깔았습니다.",
   result:
-    "전환율이 24% 오르고 피크 트래픽을 흔들림 없이 소화했습니다. 배포는 하루 수 회로 늘었습니다.",
+    "한 코드베이스에서 상품·장바구니·주문·결제·재고·커뮤니티·CMS·어드민이 모두 굴러가며, main 푸시 한 번으로 서버 동기화·PM2 재시작·헬스체크까지 자동 완결됩니다.",
   metrics: [
-    { value: "+24%", label: "전환율" },
-    { value: "100만", label: "월 트래픽" },
-    { value: "180ms", label: "p95 응답" },
-    { value: "10×", label: "배포 빈도" },
+    { value: "1인", label: "풀스택 운영" },
+    { value: "9+", label: "통합 도메인" },
+    { value: "3", label: "모노레포 패키지" },
+    { value: "자동", label: "배포·헬스체크" },
   ],
 };
 

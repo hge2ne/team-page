@@ -1,16 +1,16 @@
 {
   "projectId": "18101260599504897748",
-  "title": "ORBIT",
+  "title": "MAEKr",
   "screens": [
     {
       "screenId": "4894958326378366511",
-      "title": "ORBIT Design System",
+      "title": "MAEKr Design System",
       "deviceType": "AGNOSTIC"
     }
   ],
   "designSystem": {
     "assetId": "32d0b37120c447cd9e71502fdad0c278",
-    "displayName": "ORBIT",
+    "displayName": "MAEKr",
     "primaryColor": "#7c3aed",
     "secondaryColor": "#f5f5f5",
     "tertiaryColor": "#525252",
